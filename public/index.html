@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Fieldnotes — AI Research Agent</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Fieldnotes home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>fieldnotes</span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Evidence-first research</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR RESEARCH DESK</p>
+        <h1 id="page-title">Good questions deserve<br><span>better answers.</span></h1>
+        <p class="intro">Explore a question. Get a clear answer grounded in sources you can actually read.</p>
+
+        <form id="research-form" class="research-form">
+          <label class="sr-only" for="question">What would you like to research?</label>
+          <textarea id="question" name="question" maxlength="2000" rows="3" placeholder="What would you like to understand?" required></textarea>
+          <details class="seed-options">
+            <summary>Optional: start from specific websites</summary>
+            <label class="sr-only" for="seed-urls">Seed URLs</label>
+            <textarea id="seed-urls" name="seed-urls" rows="2" placeholder="https://example.org/research&#10;One URL per line"></textarea>
+            <span>Only these sites are crawled beyond discovered scholarly pages. robots.txt and access restrictions are respected.</span>
+          </details>
+          <div class="form-footer">
+            <span class="input-hint">Be as specific as you like</span>
+            <button id="submit-button" type="submit">
+              <span>Research</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="suggestions" aria-label="Example research questions">
+          <span>Try</span>
+          <button type="button" class="suggestion">How does urban tree cover affect summer temperatures?</button>
+          <button type="button" class="suggestion">What are the latest findings on sleep and memory?</button>
+        </div>
+      </section>
+
+      <section id="research-panel" class="research-panel hidden" aria-live="polite">
+        <div id="progress" class="progress" aria-label="Research progress"></div>
+        <ol id="activity-list" class="activity-list" aria-label="Live research activity"></ol>
+        <div id="error-message" class="error-message hidden" role="alert"></div>
+        <article id="answer-card" class="answer-card hidden">
+          <div class="answer-heading">
+            <p class="eyebrow">RESEARCH BRIEF</p>
+            <span id="source-count" class="source-count"></span>
+          </div>
+          <div id="answer" class="answer-content"></div>
+          <section class="sources-section" aria-labelledby="sources-heading">
+            <div class="sources-heading-row">
+              <h2 id="sources-heading">Sources</h2>
+              <span>Original pages, checked for this answer</span>
+            </div>
+            <ol id="sources-list" class="sources-list"></ol>
+          </section>
+        </article>
+      </section>
+    </main>
+    <footer><span>Research, with receipts.</span><span>Sources may vary in availability and quality.</span></footer>
+  </body>
+</html>

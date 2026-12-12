@@ -1,0 +1,5 @@
+beautifulsoup4>=4.12,<5
+fastapi>=0.110,<1
+openai>=1.30,<3
+requests>=2.31,<3
+uvicorn[standard]>=0.29,<1
